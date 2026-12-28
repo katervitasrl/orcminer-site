@@ -28,6 +28,18 @@ a { color: var(--or); text-underline-offset: .18em; }
 .bouton.pierre:hover { background: linear-gradient(#8b98b4, #61708d); }
 .bientot { display: inline-block; padding: .7em 1.1em; border-radius: 14px; background: var(--encre); color: var(--or); font: 700 1.2rem/1.2 var(--bouton); }
 
+/* Choix de la langue : une petite plaque de bois qui s'ouvre */
+.langues { position: absolute; z-index: 3; right: var(--marge); top: 1.2rem; font: 700 1.0625rem/1.2 var(--bouton); }
+.langues summary { list-style: none; cursor: pointer; padding: .55em .9em .6em; border-radius: 10px; background: var(--encre); color: var(--os); }
+.langues summary::-webkit-details-marker { display: none; }
+.langues summary::after { content: ""; display: inline-block; width: .5em; height: .5em; margin: 0 0 .15em .6em; border: solid var(--or); border-width: 0 3px 3px 0; transform: rotate(45deg); }
+.langues[open] summary { border-radius: 10px 10px 0 0; } .langues[open] summary::after { transform: rotate(225deg); margin-bottom: -.1em; }
+.langues nav { position: absolute; right: 0; min-width: 100%; display: grid; padding: .3rem 0 .5rem; background: var(--encre); border-radius: 10px 0 10px 10px; }
+.langues nav > * { padding: .6em 1.1em; color: var(--os); text-decoration: none; white-space: nowrap; }
+.langues nav a:hover { background: #4a2a1b; } .langues nav span { color: var(--or); }
+.entete { position: relative; display: flex; justify-content: space-between; align-items: center; } .entete .langues { right: 0; top: -.4rem; }
+.page .langues nav a { color: var(--os); }
+
 /* Accueil : la surface, au coucher du soleil */
 .accueil { position: relative; background: var(--crepuscule); color: var(--encre); overflow: hidden; }
 .accueil-image img { width: 100%; height: clamp(34rem, 92vh, 62rem); object-fit: cover; object-position: 72% 50%; }
@@ -75,8 +87,8 @@ h1 { font: 400 clamp(4.4rem, 1.4rem + 8.6vw, 9.5rem)/.84 var(--titre); color: va
 .veine[aria-expanded="true"] { flex-grow: 6; cursor: default; }
 .veine::before { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 35%, rgba(14, 8, 18, .88)); }
 .veine-nom { position: absolute; left: 50%; bottom: 1.4rem; writing-mode: vertical-rl; transform: translateX(-50%) rotate(180deg); white-space: nowrap; font: 400 1.6rem/1 var(--titre); letter-spacing: .03em; }
-.veine-mot { position: absolute; left: 2rem; bottom: 1.7rem; width: 30rem; max-width: calc(100% - 4rem); font-size: 1.25rem; line-height: 1.35; visibility: hidden; }
-.veine[aria-expanded="true"] .veine-nom { left: 2rem; bottom: 4rem; writing-mode: horizontal-tb; transform: none; font-size: clamp(2rem, 3.4vw, 3.2rem); }
+.veine-mot { position: absolute; left: 2rem; top: calc(100% - 5.1rem); width: 30rem; max-width: calc(100% - 4rem); font-size: 1.25rem; line-height: 1.35; visibility: hidden; }
+.veine[aria-expanded="true"] .veine-nom { left: 2rem; bottom: 5.3rem; writing-mode: horizontal-tb; transform: none; font-size: clamp(2rem, 3.4vw, 3.2rem); }
 .veine[aria-expanded="true"] .veine-mot { visibility: visible; }
 .veine:not([aria-expanded="true"]):hover::before { background: linear-gradient(rgba(247, 189, 58, .16), rgba(14, 8, 18, .8)); }
 
@@ -135,8 +147,8 @@ h1 { font: 400 clamp(4.4rem, 1.4rem + 8.6vw, 9.5rem)/.84 var(--titre); color: va
   .veines { flex-direction: column; height: 46rem; }
   .veine:first-child { border-radius: 22px 22px 6px 6px; } .veine:last-child { border-radius: 6px 6px 22px 22px; }
   .veine-nom { writing-mode: horizontal-tb; transform: none; left: 1.2rem; bottom: .9rem; font-size: 1.7rem; }
-  .veine-mot { left: 1.2rem; bottom: 1.1rem; max-width: calc(100% - 2.4rem); font-size: 1.125rem; }
-  .veine[aria-expanded="true"] .veine-nom { left: 1.2rem; bottom: 4.2rem; }
+  .veine-mot { left: 1.2rem; top: calc(100% - 4.3rem); max-width: calc(100% - 2.4rem); font-size: 1.125rem; }
+  .veine[aria-expanded="true"] .veine-nom { left: 1.2rem; bottom: 4.6rem; }
   .gratuit-tete { align-items: flex-start; flex-direction: column; }
   .gratuit dl div, .voies { grid-template-columns: 1fr; }
 }
