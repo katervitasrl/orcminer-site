@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orc Miner, le jeu de mine des orcs pour Android</title>
+<meta name="description" content="Dirige un clan d'orcs mineurs&nbsp;: ouvre des mines, forge des lingots, recrute dix-huit chefs et conquiers sept terres. Jeu Android gratuit, jouable sans connexion.">
+<link rel="canonical" href="https://orcminer.com/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Orc Miner">
+<meta property="og:description" content="Un clan d'orcs, une montagne, et beaucoup trop d'or à sortir. Jeu Android gratuit.">
+<meta property="og:image" content="https://orcminer.com/images/partage.jpg">
+<meta property="og:url" content="https://orcminer.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e98a4f">
+<link rel="icon" href="images/icone-192.png" type="image/png">
+<link rel="apple-touch-icon" href="images/icone-192.png">
+<link rel="preload" href="polices/Bangers.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="saut" href="#installer">Aller à l'installation</a>
+
+<header class="accueil">
+  <picture class="accueil-image">
+    <source media="(max-width: 760px)" srcset="images/affiche-mobile.webp" width="1200" height="902">
+    <img src="images/affiche.webp" width="2560" height="1097" alt="Grumok, le chef orc, son marteau sur l'épaule, devant l'entrée d'une mine. Deux gobelins en sortent un chariot rempli d'or." fetchpriority="high">
+  </picture>
+  <div class="accueil-texte">
+    <h1>Orc Miner</h1>
+    <p class="accueil-phrase">Un clan d'orcs, une montagne, et beaucoup trop d'or à sortir.</p>
+    <div class="accueil-boutons"><p class="bientot">Bientôt sur le Play Store</p><a class="bouton pierre" href="#film" data-film>Voir le film</a></div>
+    <p class="accueil-note">Gratuit sur Android. Se joue aussi sans connexion.</p>
+  </div>
+</header>
+
+<main>
+  <section class="film" id="film" aria-labelledby="film-titre">
+    <div class="film-texte">
+      <h2 id="film-titre">Le clan des mineurs</h2>
+      <p>Ni or, ni soupe. Un soir de pluie, Grumok abat son marteau sur la roche, et quelque chose se met à briller.</p>
+    </div>
+    <div class="film-cadre">
+      <video src="videos/film.mp4" poster="images/film.webp" width="720" height="1280" controls playsinline preload="none" aria-label="Le film de présentation d'Orc Miner, 32 secondes, avec les phrases écrites à l'image."></video>
+      <button class="film-lire" hidden><span>Lancer le film</span></button>
+    </div>
+  </section>
+
+  <section class="descente" aria-label="Le jeu, de la surface au fond de la mine">
+    <div class="coupe" aria-hidden="true">
+      <img src="images/coupe-1.webp" width="1200" height="1200" alt="">
+      <img src="images/coupe-2.webp" width="1200" height="1200" alt="" loading="lazy">
+      <img src="images/coupe-3.webp" width="1200" height="1200" alt="" loading="lazy">
+      <img src="images/coupe-4.webp" width="1200" height="1200" alt="" loading="lazy">
+      <div class="ombre"></div>
+    </div>
+
+    <article class="niveau n1">
+      <img class="niveau-image" src="images/coupe-1.webp" width="1200" height="1200" alt="Le camp des orcs au coucher du soleil, avec une grue au-dessus du puits." loading="lazy">
+      <div class="niveau-texte">
+        <h2>Tout commence par un vieux chariot</h2>
+        <p>Ton clan possède un filon, trois pioches et un tonneau vide. Tape sur la roche, vends le charbon, ouvre une deuxième mine. Le camp grandit autour&nbsp;: huttes, forge, tour de guet, palissade.</p>
+      </div>
+    </article>
+
+    <article class="niveau n2">
+      <img class="niveau-image" src="images/coupe-2.webp" width="1200" height="1200" alt="Des gobelins creusent et poussent des chariots dans deux galeries éclairées à la lanterne." loading="lazy">
+      <div class="niveau-texte">
+        <h2>Les gobelins creusent même quand tu dors</h2>
+        <p>Ferme le jeu, les galeries continuent de tourner. À ton retour, le minerai t'attend. Tu débutes avec deux heures de travail sans toi, et tu peux monter jusqu'à une journée entière.</p>
+      </div>
+    </article>
+
+    <article class="niveau n3">
+      <img class="niveau-image" src="images/coupe-3.webp" width="1200" height="1200" alt="Grumok dans la grande salle de la forge, à côté d'une pile de lingots d'or." loading="lazy">
+      <div class="niveau-texte">
+        <h2><span class="uni">Dix-huit</span> chefs à mettre au travail</h2>
+        <p>Snik pioche vite, Tibbik vend cher et ment un peu, Fizzboum fait tout sauter. Donne une mine à chacun, fais-les monter en grade et place les meilleurs là où l'or se cache.</p>
+      </div>
+    </article>
+
+    <article class="niveau n4">
+      <img class="niveau-image" src="images/coupe-4.webp" width="1200" height="1200" alt="Une caverne de cristaux violets et turquoise au bord d'une rivière de lave." loading="lazy">
+      <div class="niveau-texte">
+        <h2>Au fond, on recommence plus fort</h2>
+        <p>Quand une terre n'a plus rien à cacher, lance le Grand Pillage. Le clan repart de zéro avec des trophées qui font monter toutes les ventes, pour toujours. Le jeu te dit quand c'est le bon moment.</p>
+      </div>
+    </article>
+  </section>
+
+  <section class="terres" id="terres">
+    <h2>Sept terres à conquérir</h2>
+    <p class="terres-intro">Chacune a ses seize mines, ses minerais, ses lieux perdus dans la brume et sa musique. Il faut des mois pour les ouvrir toutes.</p>
+    <div class="veines">
+      <button class="veine" aria-expanded="true" style="--image:url(images/terre-collines.webp)"><span class="veine-nom">Collines de Grumok</span><span class="veine-mot">Là où le clan a planté sa première pioche.</span></button>
+      <button class="veine" aria-expanded="false" style="--image:url(images/terre-marais.webp)"><span class="veine-nom">Marais Putride</span><span class="veine-mot">Ça pue, mais ça brille.</span></button>
+      <button class="veine" aria-expanded="false" style="--image:url(images/terre-pics.webp)"><span class="veine-nom">Pics Hurlants</span><span class="veine-mot">Le froid conserve les os. Et les gobelins.</span></button>
+      <button class="veine" aria-expanded="false" style="--image:url(images/terre-cendres.webp)"><span class="veine-nom">Terres de Cendre</span><span class="veine-mot">Le sol fond, les bottes aussi.</span></button>
+      <button class="veine" aria-expanded="false" style="--image:url(images/terre-abime.webp)"><span class="veine-nom">Abîme Runique</span><span class="veine-mot">Les pierres chuchotent. Ne réponds pas.</span></button>
+      <button class="veine" aria-expanded="false" style="--image:url(images/terre-jungle.webp)"><span class="veine-nom">Jungle des Ancêtres</span><span class="veine-mot">Les racines ont mangé les temples.</span></button>
+      <button class="veine" aria-expanded="false" style="--image:url(images/terre-titans.webp)"><span class="veine-nom">Trône des Titans</span><span class="veine-mot">Même les dieux creusaient ici.</span></button>
+    </div>
+  </section>
+
+  <section class="jeu" aria-labelledby="jeu-titre">
+    <h2 id="jeu-titre">À quoi ça ressemble en vrai</h2>
+    <div class="ecrans" tabindex="0" role="region" aria-label="Captures d'écran du jeu">
+      <figure><img src="images/ecran-mine.webp" width="540" height="960" alt="" loading="lazy"><figcaption>Tape sur la roche, puis laisse les gobelins faire.</figcaption></figure>
+      <figure><img src="images/ecran-large.webp" width="540" height="960" alt="" loading="lazy"><figcaption>Seize mines par terre, à découvrir dans la brume.</figcaption></figure>
+      <figure><img src="images/ecran-forge.webp" width="540" height="960" alt="" loading="lazy"><figcaption>Quatre minerais et un bon feu : les lingots valent bien plus.</figcaption></figure>
+      <figure><img src="images/ecran-chefs.webp" width="540" height="960" alt="" loading="lazy"><figcaption>Dix-huit chefs à placer au bon endroit.</figcaption></figure>
+      <figure><img src="images/ecran-fete.webp" width="540" height="960" alt="" loading="lazy"><figcaption>La fête orque : quatre fois plus de production.</figcaption></figure>
+      <figure><img src="images/ecran-abime.webp" width="540" height="960" alt="" loading="lazy"><figcaption>L'Abîme Runique, cinquième des sept terres.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="gratuit" id="gratuit">
+    <div class="gratuit-tete">
+      <img src="images/crieur.webp" width="480" height="480" alt="Le crieur du clan, un gobelin en chapeau rouge avec sa trompette." loading="lazy">
+      <div>
+        <h2>Le jeu est gratuit. Voici ce qui le paie.</h2>
+        <p>Tout se gagne en jouant, et le jeu se finit sans dépenser un sou.</p>
+      </div>
+    </div>
+    <dl>
+      <div><dt>Des annonces que tu lances toi-même</dt><dd>Le crieur du clan échange une annonce contre un cadeau, quelques fois par jour. Aucune ne s'ouvre toute seule.</dd></div>
+      <div><dt>De l'or et des tambourineurs</dt><dd>La boutique en vend, de 0,99 € à 9,99 €. La quantité exacte est écrite avant de payer, et le paiement passe par Google Play.</dd></div>
+      <div><dt>Ce que nous ne vendons pas</dt><dd>Ni coffres au hasard, ni chefs, ni crânes, ni trophées, ni abonnement.</dd></div>
+    </dl>
+  </section>
+
+  <section class="installer" id="installer">
+    <h2>Installer Orc Miner</h2>
+    <div class="voies">
+      <div class="voie voie-play">
+        <h3>Depuis le Play Store</h3>
+        <p>Le plus simple. Les mises à jour arrivent seules et la boutique du jeu fonctionne.</p>
+        <p class="bientot">Bientôt sur le Play Store</p>
+      </div>
+      <div class="voie voie-fichier">
+        <h3>Avec le fichier</h3>
+        <ol>
+          <li>Télécharge le fichier sur ton téléphone.</li>
+          <li>Ouvre-le. Android demande si ton navigateur peut installer des applications&nbsp;: accepte.</li>
+          <li>Touche «&nbsp;Installer ».</li>
+        </ol>
+        <p class="bientot">Fichier bientôt disponible</p>
+        <p class="voie-note">C'est le jeu complet, sans les achats. Tu pourras installer la version du Play Store par-dessus&nbsp;: ta partie est gardée.</p>
+        
+      </div>
+    </div>
+    <p class="installer-note">Il faut un téléphone 64 bits sous Android 7.1 ou plus récent, et 200 Mo libres pour le télécharger. Conseillé à partir de 13 ans.</p>
+  </section>
+</main>
+
+<footer class="pied">
+  <p>Orc Miner est édité par KATERVITA SRL, Belgique.</p>
+  <nav aria-label="Informations légales">
+    <a href="./">Accueil</a>
+    <a href="confidentialite.html">Confidentialité</a>
+    <a href="mentions-legales.html">Mentions légales</a>
+    <a href="mailto:info@orcminer.com?subject=Orc%20Miner">Nous écrire</a>
+  </nav>
+</footer>
+<script src="script.js" defer></script>
+</body>
+</html>

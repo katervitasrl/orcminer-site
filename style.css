@@ -1,0 +1,143 @@
+/* Orc Miner. Couleurs prises dans la coupe de la mine : crépuscule, terre, pierre, abîme. */
+@font-face { font-family: Bangers; src: url(polices/Bangers.ttf) format("truetype"); font-display: swap; }
+@font-face { font-family: Oswald; src: url(polices/Oswald-Bold.ttf) format("truetype"); font-weight: 700; font-display: swap; }
+:root {
+  --crepuscule: #f3a565; --terre: #2f1c14; --pierre: #3a3c43; --abime: #1b1626;
+  --or: #f7bd3a; --or-sombre: #a8620f; --rouge: #a8301f; --os: #f6e7cb; --os-doux: #dcc7a6; --encre: #2a130a;
+  --titre: Bangers, Impact, sans-serif; --bouton: Oswald, "Arial Narrow", sans-serif;
+  --texte: Seravek, "Gill Sans Nova", Ubuntu, Calibri, "DejaVu Sans", source-sans-pro, sans-serif;
+  --marge: clamp(1.25rem, 5vw, 5rem);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--terre); color: var(--os); font: 1.1875rem/1.6 var(--texte); }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p, dl, dd, ol { margin: 0; }
+h2 { font: 400 clamp(2.1rem, 1.3rem + 2.6vw, 3.5rem)/1.02 var(--titre); letter-spacing: .012em; text-wrap: balance; }
+h3 { font: 400 1.75rem/1.1 var(--titre); letter-spacing: .015em; }
+a { color: var(--or); text-underline-offset: .18em; }
+:focus-visible { outline: 4px solid var(--or); outline-offset: 4px; border-radius: 4px; }
+.saut { position: absolute; left: -999px; z-index: 9; padding: .6rem 1rem; background: var(--encre); }
+.saut:focus { left: 1rem; top: 1rem; }
+
+/* Boutons : l'or du jeu, bord épais et arête sombre dessous */
+.bouton { display: inline-block; padding: .72em 1.35em .78em; border: 0; border-radius: 14px; background: linear-gradient(#ffd25f, #f0a01f); color: var(--encre); font: 700 1.25rem/1.2 var(--bouton); text-decoration: none; box-shadow: inset 0 2px 0 #ffe9a8, 0 5px 0 var(--or-sombre), 0 0 0 4px var(--encre), 0 9px 0 4px var(--encre); }
+.bouton:hover { background: linear-gradient(#ffdc7d, #f6ad33); }
+.bouton:active { transform: translateY(4px); box-shadow: inset 0 2px 0 #ffe9a8, 0 1px 0 var(--or-sombre), 0 0 0 4px var(--encre), 0 5px 0 4px var(--encre); }
+.bouton.pierre { background: linear-gradient(#7d8aa5, #55627e); color: #fff; box-shadow: inset 0 2px 0 #a9b5cd, 0 5px 0 #333d52, 0 0 0 4px var(--encre), 0 9px 0 4px var(--encre); }
+.bouton.pierre:hover { background: linear-gradient(#8b98b4, #61708d); }
+.bientot { display: inline-block; padding: .7em 1.1em; border-radius: 14px; background: var(--encre); color: var(--or); font: 700 1.2rem/1.2 var(--bouton); }
+
+/* Accueil : la surface, au coucher du soleil */
+.accueil { position: relative; background: var(--crepuscule); color: var(--encre); overflow: hidden; }
+.accueil-image img { width: 100%; height: clamp(34rem, 92vh, 62rem); object-fit: cover; object-position: 72% 50%; }
+.accueil-texte { position: absolute; left: var(--marge); top: clamp(2.5rem, 11vh, 7rem); width: min(31rem, 42vw); }
+h1 { font: 400 clamp(4.4rem, 1.4rem + 8.6vw, 9.5rem)/.84 var(--titre); color: var(--os); letter-spacing: .01em; -webkit-text-stroke: .13em var(--encre); paint-order: stroke fill; margin: 0 0 .22em -.04em; }
+.accueil-texte p { font: 700 clamp(1.45rem, 1.1rem + 1vw, 2rem)/1.3 var(--bouton); text-wrap: balance; margin-bottom: 1.2em; }
+.accueil-phrase { color: #fff; -webkit-text-stroke: .26em var(--encre); paint-order: stroke fill; }
+.accueil-texte p.accueil-note { font: 500 1.0625rem/1.4 var(--texte); text-wrap: wrap; margin: 2.1rem 0 0; color: var(--os); background: var(--encre); width: fit-content; padding: .3em .8em; border-radius: 9px; }
+.accueil-boutons { display: flex; flex-wrap: wrap; gap: 1.4rem 1.5rem; align-items: center; }
+.accueil-texte p.bientot { font-size: 1.2rem; margin: 0; }
+
+/* Le film : posé à l'aplomb du puits, encore dans la lumière du soir */
+.film { --l: min(52vw, 54rem); display: flex; align-items: center; background: linear-gradient(#f3a565, #ef8f58); color: var(--encre); padding: clamp(3rem, 6vw, 5.5rem) 0; }
+.film-texte { width: calc(100% - var(--l)); padding: 0 3vw 0 var(--marge); font-weight: 500; }
+.film-texte p { margin-top: .8rem; max-width: 30rem; font-size: 1.25rem; }
+.film-cadre { position: relative; width: min(23rem, 80vw); margin: 0 auto; border: 8px solid var(--encre); border-radius: 30px; overflow: hidden; background: var(--encre); }
+.film-cadre video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; }
+.film-lire { position: absolute; inset: 0; width: 100%; border: 0; padding: 0 0 2.2rem; display: flex; align-items: flex-end; justify-content: center; background: linear-gradient(transparent 60%, rgba(28, 13, 8, .75)); cursor: pointer; font: 700 1.25rem/1 var(--bouton); color: var(--encre); }
+.film-lire[hidden] { display: none; }
+.film-lire span { padding: .8em 1.35em; border-radius: 14px; background: linear-gradient(#ffd25f, #f0a01f); box-shadow: inset 0 2px 0 #ffe9a8, 0 5px 0 var(--or-sombre), 0 0 0 4px var(--encre), 0 9px 0 4px var(--encre); }
+.film-lire:hover span { background: linear-gradient(#ffdc7d, #f6ad33); }
+.film-lire:focus-visible { outline-offset: -8px; border-radius: 22px; }
+
+/* La descente : le puits à droite, le texte à la bonne profondeur, une lanterne qui suit la page */
+.descente { --l: min(52vw, 54rem); position: relative; height: calc(var(--l) * 4); background: linear-gradient(#ef8f58 0, #f6b06c 8%, #f0a163 14%, #6b3b22 18.5%, #4a2a1b 21%, #38211a 45%, #41424a 56%, #33343c 68%, #1d1727 80%, #17111f); }
+.coupe { position: absolute; right: 0; top: 0; width: var(--l); height: 100%; clip-path: polygon(4% 0,100% 0,100% 100%,0.6% 98.4%,5.3% 95.9%,4.4% 94.6%,6.8% 93.4%,3.7% 91.6%,6.5% 90.4%,0.4% 89.6%,3.5% 88.3%,3.8% 87.0%,7.8% 84.5%,4.4% 82.0%,4.1% 79.4%,2.3% 77.5%,6.6% 76.4%,5.0% 75.2%,4.2% 74.3%,0.4% 72.7%,4.0% 70.3%,4.0% 67.9%,5.1% 66.3%,2.9% 64.9%,6.9% 63.6%,4.7% 62.0%,5.9% 59.9%,3.2% 58.1%,7.7% 56.1%,4.5% 54.5%,6.5% 53.2%,1.7% 51.4%,5.2% 49.8%,2.0% 48.5%,6.0% 47.4%,3.3% 44.8%,5.2% 43.3%,4.5% 42.4%,5.5% 41.3%,2.8% 39.5%,3.7% 38.2%,3.6% 35.7%,8.1% 33.9%,2.1% 32.5%,4.2% 31.1%,4.2% 29.7%,5.3% 28.3%,4.6% 25.7%,6.6% 23.8%,4.6% 21.7%,4.0% 20.0%,4.6% 17.6%,6.8% 15.9%,3.5% 15.0%,5.3% 12.9%,4.1% 11.6%,6.8% 9.6%,3.8% 7.8%,5.0% 5.6%,3.6% 3.7%,4.8% 2.5%,0.0% 0.0%); }
+.coupe img { width: 100%; height: 25%; }
+.ombre { position: absolute; inset: 0; opacity: 0; background: #0d0712; --y: 0%; -webkit-mask: radial-gradient(circle calc(var(--l) * .74) at 45% var(--y), transparent 46%, #000 100%); mask: radial-gradient(circle calc(var(--l) * .74) at 45% var(--y), transparent 46%, #000 100%); }
+.eclairee .ombre { opacity: .66; }
+.niveau { height: 25%; display: flex; align-items: center; padding: 0 calc(var(--l) + 3vw) 0 var(--marge); }
+.niveau-image { display: none; }
+.niveau-texte { max-width: 33rem; }
+.niveau h2 { margin-bottom: .45em; }
+.niveau p { font-size: 1.25rem; }
+.uni { white-space: nowrap; }
+.n1 { color: var(--encre); align-items: flex-start; }
+.n1 .niveau-texte { padding-top: 18%; font-weight: 500; }
+
+/* Les sept terres : des veines côte à côte, celle qu'on touche s'ouvre */
+.terres { background: #17111f; padding: clamp(4rem, 9vw, 8rem) var(--marge); }
+.terres-intro { max-width: 40rem; margin: .9rem 0 2.4rem; color: var(--os-doux); }
+.veines { display: flex; gap: 8px; height: clamp(26rem, 46vw, 40rem); }
+.veine { position: relative; flex: 1 1 0; min-width: 0; padding: 0; border: 0; border-radius: 6px; cursor: pointer; overflow: hidden; color: var(--os); text-align: left; font: inherit; background: var(--image) center / cover; transition: flex-grow .45s cubic-bezier(.3, .8, .3, 1); }
+.veine:first-child { border-radius: 26px 6px 6px 26px; } .veine:last-child { border-radius: 6px 26px 26px 6px; }
+.veine[aria-expanded="true"] { flex-grow: 6; cursor: default; }
+.veine::before { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 35%, rgba(14, 8, 18, .88)); }
+.veine-nom { position: absolute; left: 50%; bottom: 1.4rem; writing-mode: vertical-rl; transform: translateX(-50%) rotate(180deg); white-space: nowrap; font: 400 1.6rem/1 var(--titre); letter-spacing: .03em; }
+.veine-mot { position: absolute; left: 2rem; bottom: 1.7rem; width: 30rem; max-width: calc(100% - 4rem); font-size: 1.25rem; line-height: 1.35; visibility: hidden; }
+.veine[aria-expanded="true"] .veine-nom { left: 2rem; bottom: 4rem; writing-mode: horizontal-tb; transform: none; font-size: clamp(2rem, 3.4vw, 3.2rem); }
+.veine[aria-expanded="true"] .veine-mot { visibility: visible; }
+.veine:not([aria-expanded="true"]):hover::before { background: linear-gradient(rgba(247, 189, 58, .16), rgba(14, 8, 18, .8)); }
+
+/* Captures */
+.jeu { background: #17111f; padding-bottom: clamp(4rem, 9vw, 8rem); }
+.jeu h2 { padding: 0 var(--marge); margin-bottom: 1.8rem; }
+.ecrans { display: flex; gap: 1.1rem; overflow-x: auto; padding: 0 var(--marge) 1rem; scroll-snap-type: x proximity; scrollbar-color: var(--or-sombre) transparent; }
+.ecrans figure { margin: 0; min-width: 0; flex: 0 0 min(17rem, 68vw); scroll-snap-align: center; }
+.ecrans img { border-radius: 18px; border: 5px solid #000; }
+.ecrans figcaption { margin-top: .6rem; font-size: 1.0625rem; line-height: 1.4; color: var(--os-doux); }
+
+/* Ce qui paie le jeu */
+.gratuit { background: var(--os); color: var(--encre); padding: clamp(3.5rem, 8vw, 7rem) var(--marge); }
+.gratuit-tete { display: flex; align-items: center; gap: clamp(1.5rem, 4vw, 3.5rem); max-width: 62rem; }
+.gratuit-tete img { width: clamp(8rem, 18vw, 13rem); border-radius: 50%; border: 6px solid var(--encre); flex: none; }
+.gratuit-tete p { font-size: 1.3rem; margin-top: .7rem; }
+.gratuit dl { max-width: 62rem; margin-top: 2.6rem; }
+.gratuit dl div { display: grid; grid-template-columns: 19rem 1fr; gap: .3rem 2.5rem; padding: 1.25rem 0; border-top: 3px solid #d9bf92; }
+.gratuit dt { font: 400 1.5rem/1.15 var(--titre); letter-spacing: .015em; }
+.gratuit dd { max-width: 38rem; }
+
+/* Installation */
+.installer { background: var(--pierre); padding: clamp(3.5rem, 8vw, 7rem) var(--marge) clamp(4rem, 8vw, 7rem); }
+.voies { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(2.5rem, 6vw, 6rem); margin-top: 2.4rem; max-width: 72rem; }
+.voie p, .voie ol { margin: .8rem 0 1.6rem; max-width: 34rem; }
+.voie ol { padding-left: 1.3em; } .voie li { padding-left: .3em; margin-bottom: .35em; } .voie li::marker { font: 400 1.25em var(--titre); color: var(--or); }
+.voie .voie-note { margin: 1.9rem 0 0; }
+.empreinte { margin-top: 1rem; font-size: 1rem; color: var(--os-doux); } .empreinte code { display: block; margin-top: .4rem; overflow-wrap: anywhere; font-size: .9rem; }
+.installer-note { margin-top: 3rem; color: var(--os-doux); max-width: 46rem; }
+
+.pied { background: var(--encre); padding: 2.4rem var(--marge); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 3rem; font-size: 1.0625rem; }
+.pied nav { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; }
+
+/* Pages de texte */
+.page { background: var(--os); color: var(--encre); padding: clamp(2rem, 6vw, 5rem) var(--marge) 5rem; }
+.page main { max-width: 42rem; margin: 0 auto; }
+.page .retour { font: 400 1.7rem/1 var(--titre); text-decoration: none; }
+.page a { color: #8a2413; }
+.page h1 { font-size: clamp(2.6rem, 1.6rem + 3.6vw, 4.2rem); line-height: 1; color: var(--encre); -webkit-text-stroke: 0; margin: 2rem 0 .4em; }
+.page h2 { font-size: 1.8rem; margin: 2.4rem 0 .6rem; }
+.page p, .page ul { margin: 0 0 1rem; } .page li { margin-bottom: .4rem; }
+
+@media (max-width: 760px) {
+  body { font-size: 1.125rem; }
+  .accueil { display: flex; flex-direction: column; }
+  .accueil-image img { height: auto; aspect-ratio: 1.12; object-position: 100% 50%; }
+  .accueil-texte { position: static; width: auto; padding: 1.6rem var(--marge) 2.6rem; }
+  h1 { font-size: clamp(4.2rem, 22vw, 6.5rem); }
+  .film { flex-direction: column; gap: 1.8rem; padding: 2.6rem 0 3.2rem; }
+  .film-texte { width: 100%; padding: 0 var(--marge); }
+  .descente { height: auto; background: linear-gradient(#4a2a1b, #38211a 45%, #33343c 65%, #17111f); }
+  .coupe { display: none; }
+  .niveau, .n1 { display: block; height: auto; padding: 0; color: var(--os); }
+  .niveau-image { display: block; width: 100%; aspect-ratio: 1.15; object-fit: cover; }
+  .niveau-texte, .n1 .niveau-texte { padding: 1.5rem var(--marge) 2.4rem; font-weight: 400; }
+  .veines { flex-direction: column; height: 46rem; }
+  .veine:first-child { border-radius: 22px 22px 6px 6px; } .veine:last-child { border-radius: 6px 6px 22px 22px; }
+  .veine-nom { writing-mode: horizontal-tb; transform: none; left: 1.2rem; bottom: .9rem; font-size: 1.7rem; }
+  .veine-mot { left: 1.2rem; bottom: 1.1rem; max-width: calc(100% - 2.4rem); font-size: 1.125rem; }
+  .veine[aria-expanded="true"] .veine-nom { left: 1.2rem; bottom: 4.2rem; }
+  .gratuit-tete { align-items: flex-start; flex-direction: column; }
+  .gratuit dl div, .voies { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .veine { transition: none; } }
